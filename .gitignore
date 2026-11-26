@@ -1,0 +1,35 @@
+# Local configuration and credentials
+.env
+.env.*
+!/.env.example
+.envrc
+auth.json
+.npmrc
+credentials.json
+service-account*.json
+.aws/
+.ssh/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Dependencies
+vendor/
+node_modules/
+
+# Logs, temporary files, and local editor state
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+/tmp/
+/temp/
+/.codex-local/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
