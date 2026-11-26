@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -25,6 +26,8 @@ class AuthController extends Controller
 
     public function signup(Request $request): RedirectResponse
     {
+        $this->normalizeEmail($request);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
@@ -50,6 +53,8 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
+        $this->normalizeEmail($request);
+
         $credentials = $request->validate([
             'email' => ['required', 'email', 'max:255'],
             'password' => ['bail', 'required', 'string', self::BCRYPT_PASSWORD],
@@ -73,5 +78,14 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
+    }
+
+    private function normalizeEmail(Request $request): void
+    {
+        $email = $request->input('email');
+
+        if (is_string($email)) {
+            $request->merge(['email' => Str::lower($email)]);
+        }
     }
 }
